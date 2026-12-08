@@ -1,0 +1,321 @@
+{
+  "entities": {
+    "PublicOperative": {
+      "title": "PublicOperative",
+      "description": "Public non-PII operative profile visible to friends and matchmaking lobbies.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9_\\- ]+$"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "wins": {
+          "type": "integer"
+        },
+        "matchesPlayed": {
+          "type": "integer"
+        },
+        "eliminations": {
+          "type": "integer"
+        },
+        "top10s": {
+          "type": "integer"
+        },
+        "onlineStatus": {
+          "type": "string",
+          "enum": ["online", "in_lobby", "in_match", "offline"]
+        },
+        "currentRoomId": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "discoverable": {
+          "type": "boolean"
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["male", "female"]
+        },
+        "skinId": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "outfitId": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "hairId": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "accessoryId": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "parachuteId": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "level",
+        "xp",
+        "wins",
+        "matchesPlayed",
+        "eliminations",
+        "top10s",
+        "onlineStatus",
+        "currentRoomId",
+        "discoverable",
+        "gender",
+        "skinId",
+        "outfitId",
+        "hairId",
+        "accessoryId",
+        "parachuteId",
+        "updatedAt"
+      ]
+    },
+    "PrivateAccount": {
+      "title": "PrivateAccount",
+      "description": "Strictly private operative account data including email, credits, unlocked cosmetics, and HUD settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "credits": {
+          "type": "integer"
+        },
+        "unlockedItems": {
+          "type": "array"
+        },
+        "achievements": {
+          "type": "array"
+        },
+        "dailyRewardStreak": {
+          "type": "integer"
+        },
+        "lastDailyClaimDay": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "graphicsPreset": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH", "ULTRA"]
+        },
+        "hudScale": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "credits",
+        "unlockedItems",
+        "achievements",
+        "dailyRewardStreak",
+        "lastDailyClaimDay",
+        "graphicsPreset",
+        "hudScale",
+        "updatedAt"
+      ]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Completed match summary owned by the authenticated player.",
+      "type": "object",
+      "properties": {
+        "matchId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["SOLO", "DUO", "SQUAD", "TRAINING"]
+        },
+        "placement": {
+          "type": "integer"
+        },
+        "totalPlayers": {
+          "type": "integer"
+        },
+        "eliminations": {
+          "type": "integer"
+        },
+        "damageDealt": {
+          "type": "integer"
+        },
+        "survivalSeconds": {
+          "type": "integer"
+        },
+        "xpEarned": {
+          "type": "integer"
+        },
+        "creditsEarned": {
+          "type": "integer"
+        },
+        "weather": {
+          "type": "string",
+          "enum": ["CLEAR", "OVERCAST", "RAIN", "DUSK"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "matchId",
+        "ownerId",
+        "mode",
+        "placement",
+        "totalPlayers",
+        "eliminations",
+        "damageDealt",
+        "survivalSeconds",
+        "xpEarned",
+        "creditsEarned",
+        "weather",
+        "createdAt"
+      ]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend invitation between two operatives.",
+      "type": "object",
+      "properties": {
+        "fromUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fromUsername": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9_\\- ]+$"
+        },
+        "toUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "declined"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "fromUid",
+        "fromUsername",
+        "toUid",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Mutual friendship link between two operatives.",
+      "type": "object",
+      "properties": {
+        "userA": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userB": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participants": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userA",
+        "userB",
+        "participants",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicOperative" },
+      "description": "Public operative profiles with zero PII."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateAccount" },
+      "description": "Private operative account settings, email, and unlocked inventory."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Match history records scoped by ownerId."
+    },
+    "/friendRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Pending and resolved friend requests between players."
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Mutual friendships between two operatives."
+    }
+  }
+}

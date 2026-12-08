@@ -1,0 +1,6 @@
+{
+  "name": "SHADOW STRIKE: Battle Royale",
+  "description": "Realistic 3D online multiplayer Battle Royale game created by Pritam Dolui. Enter the Shadow. Rule the Battle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
